@@ -26,6 +26,8 @@ Then state the setting in one line, `Subagents: <model> · <effort>`, and repeat
 2. If your native subagent tool can't express the model or version, use another delegation tool your environment offers that can, after checking its list of available models for the exact ID.
 3. If no tool can run it: stop and tell the user which model is unreachable and which ones are reachable. Never substitute a different model or a lower effort without asking, because the user picked the model for cost or quality and a silent swap breaks both.
 
+If you run inside a host that has its own way to start agents (for example an app wrapped around the CLI with a delegation tool), use the host's way; the native way is fine too. Either way, pass the same brief, model and effort.
+
 ## 3. Run every task through subagents
 
 For each request:
