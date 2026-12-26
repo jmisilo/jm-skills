@@ -43,6 +43,8 @@ The loop is the set of checks you run after implementing, fix against, and rerun
 ## Rules
 
 - **Mechanical before judgment.** Lint, typecheck and tests run as scripts. Agent reviewers judge fit against the design or spec. Humans judge taste and approve. Cheap checks fail fast, so they go first.
+- **Start with the affected package.** During edits, use the narrowest lint, type and test commands that cover the change. Run the required broader checks on the final revision. If a check exhausts memory, record the failing scope and avoid starting several larger heaps together.
+- **Check storage before large jobs.** Before parallel installs, fresh worktrees or emulator downloads, check free space on the target volume. For Docker builds check the VM's storage too. When space is tight, stagger jobs and reuse compatible build artifacts. Preserve existing worktrees, caches and volumes unless cleanup is authorized.
 - **Reserve only the measurement window.** For device benchmarks, prepare the build first. Check for competing emulators and heavy jobs before timing. If the host is busy, do independent checks while waiting. Release the device and CPU reservation after measurement, even on failure. Reuse the same build for walkthroughs when its inputs match.
 - **Release previews.** After capturing the evidence, close tabs and browser sessions you opened for the check, including on failure. An idle WebGL preview can keep rendering in software for hours. Leave user tabs, shared browsers and previews requested for handoff open.
 - **Human approval is a gate.** Never replace it with an agent verdict. Put it last, after every other check passes, with the evidence bundle (screenshots, recordings, trace).
