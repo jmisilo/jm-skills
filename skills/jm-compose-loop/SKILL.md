@@ -43,6 +43,7 @@ The loop is the set of checks you run after implementing, fix against, and rerun
 ## Rules
 
 - **Mechanical before judgment.** Lint, typecheck and tests run as scripts. Agent reviewers judge fit against the design or spec. Humans judge taste and approve. Cheap checks fail fast, so they go first.
+- **Release previews.** After capturing the evidence, close tabs and browser sessions you opened for the check, including on failure. An idle WebGL preview can keep rendering in software for hours. Leave user tabs, shared browsers and previews requested for handoff open.
 - **Human approval is a gate.** Never replace it with an agent verdict. Put it last, after every other check passes, with the evidence bundle (screenshots, recordings, trace).
 - **Reviewer independence.** Give a judging agent the spec and the evidence, not your conclusions, so it can disagree.
 - **One check, one failure mode.** A row that says "test everything" proves nothing; split it.
